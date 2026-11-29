@@ -48,7 +48,7 @@ gemini skills install https://github.com/yanmxa/skills.git --path skills/dev
 | Category | Skills |
 | --- | --- |
 | [Dev](skills/dev/) | `auto-dev`, `auto-research`, `find-skill`, `git`, `review`, `simplify` |
-| [Media](skills/media/) | `animated-demo`, [`post`](skills/media/post/SKILL.md), [`repost`](skills/media/repost/SKILL.md), `video-downloader` |
+| [Media](skills/media/) | [`animate`](skills/media/animate/SKILL.md), [`post`](skills/media/post/SKILL.md), [`repost`](skills/media/repost/SKILL.md), `video-downloader` |
 | [Setup](skills/setup/) | `setup-ghostty`, [`setup-hysteria2`](skills/setup/setup-hysteria2/SKILL.md), `setup-tmux`, `setup-zsh` |
 | [Management](skills/mgmt/) | [`jira`](skills/mgmt/jira/SKILL.md): issues and sprints |
 
