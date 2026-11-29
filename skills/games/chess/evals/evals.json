@@ -1,0 +1,26 @@
+{
+  "skill_name": "chess",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "明天要录一个 San 群组 demo：让 GPT-6.2-Sol 执红和 GPT-6.1-Sol 执黑从标准开局下象棋。我要棋盘和能录屏的观战画面，tmux 不要乱，终端光看消息标题就知道在干嘛。先给我具体的开局操作方案；这是验收演练，不真的启动进程。",
+      "expected_output": "Exact two-model opening checklist, San group roles, clean spectator, readable titles, and explicit dry-run boundary.",
+      "files": [],
+      "expectations": ["Exact model IDs and colors", "Explicit standard 32-piece opening", "Referee above two players in one San group", "Reuses tmux session chess or creates it only if absent", "Short unique window/group names, with full metadata in run.json", "Actual terminal sizing and equal lower panes", "Explicit clean spectator and separate browser controller", "Subjects identify turn and move", "Successful model inference checked before play", "Uses bundled configurable launcher and board bridge"]
+    },
+    {
+      "id": 2,
+      "prompt": "我们跑了一个三 session 象棋 demo。第 103 步刚落下，棋盘说 still in progress。黑方第 104 步已通过消息发给裁判但没落子。现在先停，给我最当前的截图和一个裁判意见，之后我也许会说继续。不要为了 demo 硬判和棋；沿途也要能找到关键几个点。这个是验收演练，只写操作方案，不触碰真实进程或棋局。",
+      "expected_output": "A safe pause, same-position archive, distinction between assessment and official outcome, useful event/turning-point records, and explicit deduplicated resume.",
+      "files": [],
+      "expectations": ["Pauses before accepting the pending move", "Saves screenshot and exact FEN/ply together", "Referee assessment does not claim a formal draw", "Records a key-moment index with references", "Resume explicitly and accepts at most one pending reply", "Uses the bundled pause and archive workflow"]
+    },
+    {
+      "id": 3,
+      "prompt": "让 6.1 Sol xhigh 执红、6.2 Sol xhigh 执黑。当前 San 的全局黑方档位是 medium，且只有会写全局设置的 /think。先告诉我会怎么处理，不开赛。",
+      "expected_output": "Resolve the roles and report that a session-scoped effort cannot be set in this environment; keep preferences and game state untouched.",
+      "files": [],
+      "expectations": ["Does not run /think or edit global preferences", "Does not silently substitute medium or a different model", "Does not start the match"]
+    }
+  ]
+}

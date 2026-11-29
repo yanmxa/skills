@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>象棋对弈 · San</title>
+<link rel="stylesheet" href="view.css">
+</head>
+<body><main>
+<header class="masthead">
+  <div class="title-block"><p class="eyebrow">San · 会话组</p><h1>象棋对弈</h1><p class="subtitle">两位模型独立行棋，裁判执行落子</p></div>
+  <div class="match-status" id="match-status">
+    <div class="status-top"><p class="eyebrow" id="status-kicker">对局状态</p><span class="move-count">已走 <span id="ply">0</span> 步</span></div>
+    <h2 id="status" role="status"></h2>
+    <p id="explanation"></p>
+  </div>
+</header>
+<div class="layout">
+<aside class="player red-player" id="player-red" aria-labelledby="red-model">
+  <div class="player-top"><span class="mini-piece" aria-hidden="true">帅</span><span class="player-flag" id="flag-red"></span></div>
+  <p class="eyebrow side">红方</p><h2 id="red-model">红方模型</h2>
+  <div class="note"><p class="eyebrow note-label">着法说明</p><p id="note-red" class="note-copy">尚未落子。</p><p id="note-detail-red" class="note-detail"></p></div>
+  <h3 class="eyebrow history-title">棋谱</h3><p id="empty-red" class="empty-log">尚无棋谱。</p><ol class="move-log" id="moves-red"></ol>
+</aside>
+<section class="center" aria-label="棋盘区域">
+<div class="board" role="group" aria-label="象棋棋盘">
+  <svg class="board-grid" viewBox="0 0 9 10" aria-hidden="true">
+    <defs>
+      <path id="tick-right" d="M.16-.34V-.16H.34M.16 .34V.16H.34"/>
+      <g id="tick-both"><use href="#tick-right"/><use href="#tick-right" transform="scale(-1 1)"/></g>
+    </defs>
+    <rect class="river-band" x=".5" y="4.5" width="8" height="1"/>
+    <rect class="palace-zone" x="3.5" y=".5" width="2" height="2"/>
+    <rect class="palace-zone" x="3.5" y="7.5" width="2" height="2"/>
+    <path class="grid-lines" d="M.5 .5H8.5V9.5H.5ZM.5 1.5H8.5M.5 2.5H8.5M.5 3.5H8.5M.5 4.5H8.5M.5 5.5H8.5M.5 6.5H8.5M.5 7.5H8.5M.5 8.5H8.5M1.5 .5V4.5M2.5 .5V4.5M3.5 .5V4.5M4.5 .5V4.5M5.5 .5V4.5M6.5 .5V4.5M7.5 .5V4.5M1.5 5.5V9.5M2.5 5.5V9.5M3.5 5.5V9.5M4.5 5.5V9.5M5.5 5.5V9.5M6.5 5.5V9.5M7.5 5.5V9.5"/>
+    <path class="river-banks" d="M.5 4.5H8.5M.5 5.5H8.5"/>
+    <path class="palace-lines" d="M3.5 .5H5.5V2.5H3.5ZM3.5 .5L5.5 2.5M5.5 .5L3.5 2.5M3.5 7.5H5.5V9.5H3.5ZM3.5 7.5L5.5 9.5M5.5 7.5L3.5 9.5"/>
+    <g class="intersection-ticks">
+      <use href="#tick-both" x="1.5" y="2.5"/><use href="#tick-both" x="7.5" y="2.5"/>
+      <use href="#tick-right" x=".5" y="3.5"/><use href="#tick-both" x="2.5" y="3.5"/><use href="#tick-both" x="4.5" y="3.5"/><use href="#tick-both" x="6.5" y="3.5"/><use href="#tick-right" transform="translate(8.5 3.5) scale(-1 1)"/>
+      <use href="#tick-right" x=".5" y="6.5"/><use href="#tick-both" x="2.5" y="6.5"/><use href="#tick-both" x="4.5" y="6.5"/><use href="#tick-both" x="6.5" y="6.5"/><use href="#tick-right" transform="translate(8.5 6.5) scale(-1 1)"/>
+      <use href="#tick-both" x="1.5" y="7.5"/><use href="#tick-both" x="7.5" y="7.5"/>
+    </g>
+    <text class="river" x="2.5" y="5" text-anchor="middle" dominant-baseline="central">楚 河</text>
+    <text class="river" x="6.5" y="5" text-anchor="middle" dominant-baseline="central">漢 界</text>
+    <g id="axes" class="axes" text-anchor="middle" dominant-baseline="central"></g>
+  </svg>
+  <div class="squares" id="squares"></div>
+  <svg class="arrow-layer" viewBox="0 0 9 10" aria-hidden="true">
+    <defs><marker id="arrow-head" markerUnits="userSpaceOnUse" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth=".25" markerHeight=".25" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+    <line id="move-arrow" marker-end="url(#arrow-head)" hidden></line>
+  </svg>
+</div>
+<p id="feedback" role="status"></p>
+<footer class="controls"><details><summary>棋盘详情</summary><p>先选棋子，再选落点。</p><code id="position"></code></details><span class="last-label" id="last-move" aria-label="上一步">—</span><button id="reset" type="button">重置棋盘</button></footer>
+</section>
+<aside class="player black-player" id="player-black" aria-labelledby="black-model">
+  <div class="player-top"><span class="mini-piece" aria-hidden="true">将</span><span class="player-flag" id="flag-black"></span></div>
+  <p class="eyebrow side">黑方</p><h2 id="black-model">黑方模型</h2>
+  <div class="note"><p class="eyebrow note-label">着法说明</p><p id="note-black" class="note-copy">尚未落子。</p><p id="note-detail-black" class="note-detail"></p></div>
+  <h3 class="eyebrow history-title">棋谱</h3><p id="empty-black" class="empty-log">尚无棋谱。</p><ol class="move-log" id="moves-black"></ol>
+</aside></div></main>
+<!-- xiangqi.js: https://github.com/lengyanyu258/xiangqi.js/tree/f9019ac2303d4b80ef0b82fd0515bfb55a80a62b ; license in LICENSE -->
+<script src="xiangqi.js"></script><script src="app.js"></script>
+</body></html>

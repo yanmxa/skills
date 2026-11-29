@@ -12,6 +12,7 @@
     "./skills/dev/",
     "./skills/media/",
     "./skills/setup/",
-    "./skills/mgmt/"
+    "./skills/mgmt/",
+    "./skills/games/"
   ]
 }

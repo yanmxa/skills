@@ -54,6 +54,7 @@ transcripts
 !/skills/media/
 !/skills/setup/
 !/skills/mgmt/
+!/skills/games/
 
 __pycache__/
 .DS_Store
