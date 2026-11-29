@@ -47,9 +47,16 @@ def sample_bg(video, dur):
             rs.append(r); gs.append(g); bs.append(b)
     if not rs:
         return "0x142a1f"
+    pix = list(zip(rs, gs, bs))
     rs.sort(); gs.sort(); bs.sort()
     m = len(rs)//2
-    return f"0x{rs[m]:02x}{gs[m]:02x}{bs[m]:02x}"
+    med = (rs[m], gs[m], bs[m])
+    # Per-channel medians of a mixed source (orange slides + dark screens) invent a
+    # color no frame has (muddy olive). Use it only if most edge pixels really are it.
+    near = sum(max(abs(a-b) for a, b in zip(p, med)) <= 40 for p in pix)
+    if near < len(pix) * 0.6:
+        return "0x141414"
+    return f"0x{med[0]:02x}{med[1]:02x}{med[2]:02x}"
 
 
 def build_zoom_expr(specs, fps, ease=0.5):
@@ -122,8 +129,10 @@ def reconstruct_zh(zh_srt, en):
 
 def wrap(draw, text, font, maxw, cjk):
     if cjk:
-        # break between CJK chars, but keep latin/number runs (e.g. "Agent", "BM25") whole
-        units = re.findall(r"[A-Za-z0-9][A-Za-z0-9.\-']*|\s+|[^A-Za-z0-9\s]", text)
+        # break between CJK chars, but keep latin/number runs (e.g. "Agent", "BM25") whole;
+        # closing punctuation rides with the unit before it so no line starts with "，"
+        p = "，。！？、；：）」』”…,.!?;:)"
+        units = re.findall(rf"[A-Za-z0-9][A-Za-z0-9.\-']*[{p}]*|\s+|[^A-Za-z0-9\s][{p}]*", text)
     else:
         units = text.split()
     lines, cur = [], ""
@@ -184,8 +193,8 @@ def main():
     ap.add_argument("--layout", choices=["portrait", "landscape", "bili"], default="portrait",
                     help="portrait/landscape for 视频号; 'bili' = 16:9 landscape for Bilibili (no burned title, bold yellow bilingual subs at the bottom).")
     ap.add_argument("--bg", default="auto",
-                    help="portrait band color: 'auto' samples the video's own bg (black stays black, no jarring seam), or an ffmpeg color like 0x142a1f / black")
-    ap.add_argument("--bitrate", help="video bitrate e.g. 8M; default adapts to fit bsk's 512MB upload cap")
+                    help="portrait background: 'auto' samples the source, 'blur' uses dark blurred source video behind a landscape source, or use an ffmpeg color like 0x142a1f / black")
+    ap.add_argument("--bitrate", help="video bitrate e.g. 8M; default adapts to the 512 MiB delivery budget")
     ap.add_argument("--kicker", default="", help="small line under the title (e.g. English title / source)")
     ap.add_argument("--zh-only", dest="zh_only", action="store_true",
                     help="draw ONLY the Chinese line (no EN). Use when the SOURCE already has burned-in captions (usually English) — add just a small ZH translation instead of a full bilingual set.")
@@ -225,7 +234,10 @@ def main():
         video_y = int((H - UI_RESERVE - vh) / 2) & ~1      # center in the safe zone above the platform UI
     video_bottom = video_y + vh
     maxw = W - 100
-    bg = sample_bg(args.video, dur) if args.bg == "auto" else args.bg
+    blur_bg = args.bg == "blur"
+    if blur_bg and (land or bili or vh_src >= vw):
+        ap.error("--bg blur requires a landscape source with --layout portrait")
+    bg = "0x141414" if blur_bg else sample_bg(args.video, dur) if args.bg == "auto" else args.bg
     # Subtitle/title colors (warm yellow, soft gray) are tuned for DARK bands. If
     # --bg auto sampled a LIGHT background (e.g. a whiteboard video), seamless-but-
     # light bands make the text unreadable — so darken it to a neutral dark instead.
@@ -261,6 +273,10 @@ def main():
     if not overlay and not bili:
         title_y = 30 if land else 150
         tlines = wrap(d, args.title, f_title, maxw - 80, cjk=True)
+        # 1-2 chars orphaned on line 2 (e.g. "…连在一 / 起") looks broken; shrink to one line.
+        while len(tlines) == 2 and len(tlines[1]) <= 2 and f_title.size > 40:
+            f_title = ImageFont.truetype(FONT, f_title.size - 4)
+            tlines = wrap(d, args.title, f_title, maxw - 80, cjk=True)
         if land:                                           # landscape: translucent pill over the busy video
             tw = max(d.textlength(l, font=f_title) for l in tlines)
             th = len(tlines)*(f_title.size+16)
@@ -274,6 +290,9 @@ def main():
             by = title_y + len(tlines)*(f_title.size+16) + 12
             d.rounded_rectangle([W/2-70, by, W/2+70, by+9], radius=5, fill=(255, 220, 70, 255))
             if args.kicker:
+                # one line, never clipped: shrink a long "<channel> · <English title>" to fit
+                while d.textlength(args.kicker, font=f_kicker) > maxw and f_kicker.size > 20:
+                    f_kicker = ImageFont.truetype(FONT, f_kicker.size - 2)
                 kw = d.textlength(args.kicker, font=f_kicker)
                 d.text(((W-kw)/2, by+28), args.kicker, font=f_kicker, fill=(150, 172, 158, 255))
     ti.save(f"{frames}/title.png")
@@ -334,27 +353,35 @@ def main():
                f"zoompan=z='{zexpr['z']}':x='{zexpr['x']}':y='{zexpr['y']}':d=1:s={ow}x{oh}:fps=30")
     else:
         vid = sc
-    if land or bili or overlay:
+    if blur_bg:
+        # Blur only the backdrop; the complete foreground and subtitle bands stay put.
+        base = ("[0:v]split=2[ambient][foreground];"
+                "[ambient]scale=360:640:force_original_aspect_ratio=increase,crop=360:640,"
+                "gblur=sigma=20:steps=2,eq=brightness=-0.025:saturation=0.85,"
+                f"colorchannelmixer=rr=0.58:gg=0.58:bb=0.58,scale={W}:{H}[backdrop];"
+                f"[foreground]{vid}[sharp];[backdrop][sharp]overlay=0:{video_y}[base];")
+    elif land or bili or overlay:
         base = f"[0:v]{vid}[base];"
     else:
         base = f"[0:v]{vid},pad={W}:{H}:0:{video_y}:{bg}[base];"
     fc = (base +
           f"[1:v]fps=15,format=rgba[subs];[base][subs]overlay=0:0[b1];"
           f"[b1][2:v]overlay=0:0[out]")
-    # 视频号 allows up to ~2GB, but bsk's upload staging caps at 512MB, so keep the
-    # file under that. Default: high quality (8 Mbps cap), only dropping bitrate for
-    # long videos to target ~500MB. Override with --bitrate to force a value.
+    # Keep exports below the project's 512 MiB delivery budget.
     if args.bitrate:
         bv = args.bitrate
     else:
-        kbps = min(8000, max(2500, int(500 * 8 * 1024 / dur)))
+        # Budget 480MiB for video+audio (128k AAC). No high floor: a 45-min
+        # lecture at the old 2500k floor came out at 894MB. Slides/talking
+        # heads still look fine around 1.3Mbps at 1080x1920.
+        kbps = min(8000, max(800, int(480 * 8 * 1024 / dur) - 128))
         bv = f"{kbps}k"
     subprocess.check_call([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-stats",
         "-i", args.video, "-f", "concat", "-safe", "0", "-i", f"{frames}/list.txt",
         "-loop", "1", "-i", f"{frames}/title.png",
-        "-filter_complex", fc, "-map", "[out]", "-map", "0:a",
-        "-c:v", "h264_videotoolbox", "-b:v", bv, "-c:a", "aac",
+        "-filter_complex_threads", "2", "-filter_complex", fc, "-map", "[out]", "-map", "0:a",
+        "-c:v", "h264_videotoolbox", "-b:v", bv, "-c:a", "aac", "-b:a", "128k",
         "-movflags", "+faststart", "-shortest", args.out])
     # Guard: output must match the source length. A mismatch means a filter
     # (e.g. zoompan replaying at the wrong fps) stretched/slowed the video out
@@ -365,7 +392,11 @@ def main():
     if abs(out_dur - dur) > 1.0:
         raise SystemExit(f"ERROR: output {out_dur:.1f}s != source {dur:.1f}s "
                          f"(video/audio out of sync). Aborting.")
-    print(f"OK layout={'overlay' if overlay else args.layout} cues={len(en)} bv={bv} bg={bg} "
+    size = os.path.getsize(args.out)
+    if size >= 512 * 1024 * 1024:
+        raise SystemExit(f"ERROR: {size/2**20:.0f}MiB exceeds the 512 MiB delivery budget; "
+                         f"re-run with a lower --bitrate (was {bv})")
+    print(f"OK layout={'overlay' if overlay else args.layout} cues={len(en)} bv={bv} bg={'blur' if blur_bg else bg} "
           f"dur={out_dur:.1f}s -> {args.out}")
 
 

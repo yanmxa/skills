@@ -18,7 +18,9 @@ ZW = str.maketrans("", "", "​‌‍﻿")  # zero-width chars render as tofu in
 def parse(path):
     cues = []
     text = open(path, encoding="utf-8").read().translate(ZW).strip()
-    for b in re.split(r"\n\s*\n", text):
+    # A whitespace-only caption line ("\n \n") is not a block break: split only
+    # where the next block starts with its cue number.
+    for b in re.split(r"\n\s*\n(?=\d+\s*\n)", text):
         m = re.search(r"(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)", b)
         if not m:
             continue
@@ -48,8 +50,10 @@ def main():
         ne = [l.strip() for l in lines if l.strip()]
         if not ne:
             continue
-        f = ne[-1]
-        if f in ("[music]", "[Music]", "[applause]"):
+        # Drop ">>" speaker-change marks and [sound tags] ([Music], [cheering]...):
+        # noise on screen, and a cue of only tags would render as an empty line.
+        f = " ".join(re.sub(r">>|\[[^\]]*\]", " ", ne[-1]).split())
+        if not f:
             continue
         if frags and frags[-1][1] == f:
             continue
@@ -72,7 +76,14 @@ def main():
     with open(out, "w", encoding="utf-8") as fh:
         for i, (s, e, t) in enumerate(cues, 1):
             fh.write(f"{i}\n{fmt(s)} --> {fmt(e)}\n{t}\n\n")
-    print(f"clean cues={len(cues)} -> {out}")
+    # Numbered transcript next to the srt ("<index> <start> <text>") — what you read
+    # to title/translate, and what translation subagents get; indices = zh.json keys.
+    import os
+    tx = os.path.join(os.path.dirname(out) or ".", "transcript.txt")
+    with open(tx, "w", encoding="utf-8") as fh:
+        for i, (s, e, t) in enumerate(cues):
+            fh.write(f"{i} {fmt(s)[:8]} {t}\n")
+    print(f"clean cues={len(cues)} -> {out} (+ {tx})")
 
 
 if __name__ == "__main__":
