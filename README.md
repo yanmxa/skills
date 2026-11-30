@@ -61,7 +61,7 @@ gemini skills install https://github.com/yanmxa/skills.git --path skills/dev
 | --- | --- |
 | [Dev](skills/dev/) | `auto-dev`, `auto-research`, `find-skill`, `git`, `review`, `simplify` |
 | [Media](skills/media/) | [`animate`](skills/media/animate/SKILL.md), [`post`](skills/media/post/SKILL.md), [`repost`](skills/media/repost/SKILL.md) |
-| [Setup](skills/setup/) | `setup-ghostty`, [`setup-hysteria2`](skills/setup/setup-hysteria2/SKILL.md), `setup-tmux`, `setup-zsh` |
+| [Setup](skills/setup/) | `setup-ghostty`, [`setup-hysteria2`](skills/setup/setup-hysteria2/SKILL.md), `setup-tmux`, `setup-zsh`, [`wiki`](skills/setup/wiki/SKILL.md) |
 | [Management](skills/mgmt/) | [`jira`](skills/mgmt/jira/SKILL.md) |
 | [Games](skills/games/) | [`chess`](skills/games/chess/SKILL.md) |
 

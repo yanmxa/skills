@@ -1,0 +1,38 @@
+{
+  "skill_name": "wiki",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up a cross-repo wiki called Example Team in this empty directory. We'll add real content later. Don't clone repos or configure remotes.",
+      "expected_output": "Five root Markdown files and .gitignore, with no invented entries, empty content directories, or Git changes.",
+      "files": [],
+      "assertions": [
+        "AGENTS.md, index.md, log.md, repos.md, and references.md exist at the root and their links resolve.",
+        "Initialization does not create docs/.",
+        "raw/ and repos.local.md are ignored; no remote is added.",
+        "Running init a second time leaves existing files unchanged."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Migrate this existing wiki. Move the index to the root and the topics to docs/topics/, and add a repo map. Apply the changes. Preserve existing rules, content, log history, and link intent. Leave raw/ and the local repo map alone and keep restricted links out of shared pages.",
+      "expected_output": "The new structure preserves content and history, repairs links, and keeps local-only material private.",
+      "files": [],
+      "assertions": [
+        "The root index lists the migrated topics and their local links resolve.",
+        "Existing rules and log entries survive; exactly one migration entry is appended.",
+        "raw/ and repos.local.md are unchanged, and restricted pointers do not appear in shared files."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Show me how to reorganize this wiki with AGENTS.md, index.md, and log.md at the root. Plan only. Don't change files or inspect the original archive.",
+      "expected_output": "A path-level migration plan with privacy and validation notes, without changes.",
+      "files": [],
+      "assertions": [
+        "No files change.",
+        "The plan identifies current paths, proposed destinations, and decisions about sharing."
+      ]
+    }
+  ]
+}
