@@ -103,12 +103,12 @@ The `jira-ops` CLI is bundled at `scripts/jira-ops`. Use it for any operation no
 "$SKILL_DIR/scripts/jira-ops" --json issue get ACM-123
 ```
 
-## jira-ops.sh Library — For custom scripts
+## jira-lib.sh Library — For custom scripts
 
-Source [scripts/jira-ops.sh](scripts/jira-ops.sh) to use library functions directly. See [references/api-reference.md](references/api-reference.md) for the full function reference (CRUD, search, transitions, ADF builders, sprint operations, URL title detection).
+Source [scripts/jira-lib.sh](scripts/jira-lib.sh) to use library functions directly. See [references/api-reference.md](references/api-reference.md) for the full function reference (CRUD, search, transitions, ADF builders, sprint operations, URL title detection).
 
 ```bash
-source "$SKILL_DIR/scripts/jira-ops.sh"
+source "$SKILL_DIR/scripts/jira-lib.sh"
 jira_search 'project = ACM AND status = Open'
 ISSUE_KEY=$(jira_create_issue "$payload") || exit 1
 jira_transition "$ISSUE_KEY" "In Progress"

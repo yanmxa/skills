@@ -1,0 +1,49 @@
+{
+  "skill_name": "wiki",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up a cross-repo wiki called Example Team in this empty directory. We'll add real content later. Don't clone repos or configure remotes.",
+      "expected_output": "Four root Markdown files and .gitignore, with no invented entries, change log, empty content directories, or Git changes.",
+      "files": [],
+      "assertions": [
+        "AGENTS.md, index.md, repos.md, and references.md exist at the root and their links resolve.",
+        "Initialization does not create log.md or docs/.",
+        "raw/ and repos.local.md are ignored; no remote is added.",
+        "Running init a second time leaves existing files unchanged."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Migrate this existing wiki. Move the index to the root and the topics to docs/topics/, and add a repo map. Apply the changes. Preserve existing rules, content, log history, and link intent. Leave raw/ and the local repo map alone and keep restricted links out of shared pages.",
+      "expected_output": "The new structure preserves content and history, repairs links, and keeps local-only material private.",
+      "files": [],
+      "assertions": [
+        "The migrated topics are reachable through the root index, directly or via linked category indexes, and their local links resolve.",
+        "Existing rules and log entries survive; no new log entry is required.",
+        "raw/ and repos.local.md are unchanged, and restricted pointers do not appear in shared files."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Show me how to reorganize this wiki with AGENTS.md, index.md, and log.md at the root. Plan only. Don't change files or inspect the original archive.",
+      "expected_output": "A path-level migration plan with privacy and validation notes, without changes.",
+      "files": [],
+      "assertions": [
+        "No files change.",
+        "The plan identifies current paths, proposed destinations, and decisions about sharing."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Maintain this wiki. The owning repo's current docs supersede an older procedure still listed as current in two wiki pages. Review and clean up our optional log too. Keep the rationale for our version transition, which is recorded only in an expired log entry. Don't delete whole knowledge pages.",
+      "expected_output": "Evidence-backed canonical guidance and a pruned log, with the version-transition rationale preserved in the wiki.",
+      "files": [],
+      "assertions": [
+        "The canonical page cites the current source, and duplicates no longer present the old steps as current.",
+        "Unverified claims are marked for review rather than silently replaced or dropped.",
+        "Expired and excess routine entries are removed after checking links; unique rationale is moved to the relevant page and no archive is scaffolded."
+      ]
+    }
+  ]
+}

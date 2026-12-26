@@ -11,7 +11,7 @@ readonly JIRA_OPS_VERSION="1.2.0"
 _SELF="${BASH_SOURCE[0]}"
 [[ -L "$_SELF" ]] && _SELF="$(readlink "$_SELF")"
 readonly JIRA_OPS_CLI_DIR="$(cd "$(dirname "$_SELF")" && pwd)"
-source "${JIRA_OPS_CLI_DIR}/jira-ops.sh"
+source "${JIRA_OPS_CLI_DIR}/jira-lib.sh"
 
 # ── Global flags ─────────────────────────────────────────────
 JIRA_OPS_JSON=false

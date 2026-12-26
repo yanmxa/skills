@@ -1,6 +1,6 @@
 # Jira Ops API Reference
 
-Detailed function signatures, parameters, and examples for `jira-ops.sh`.
+Detailed function signatures, parameters, and examples for `jira-lib.sh`.
 
 ## Table of Contents
 
@@ -47,7 +47,7 @@ jira_check_response "201" "Create issue" || exit 1
 ### `jira_discover_fields [OUTPUT_FILE]`
 
 Query `/rest/api/3/field`, build `{name: id}` mapping, save to JSON file.
-Default output: `<script-dir>/field-mapping.json`
+Default output: `<skill-dir>/assets/field-mapping.json`
 
 ```bash
 jira_discover_fields                    # save to default location

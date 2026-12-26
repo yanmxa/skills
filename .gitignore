@@ -1,7 +1,5 @@
-# Local proxy credentials and private configuration
+# Local secrets and private configuration
 /.env
-
-# Always ignore sensitive files even in tracked directories
 **/*.key
 **/*.pem
 **/secrets.*
@@ -9,52 +7,16 @@
 **/*_private.*
 **/*_secret.*
 
-# Debug and runtime files
-cache/
-paste-cache/
-ide/
-file-history/
-projects/
-shell-snapshots/
-statsig/
-todos/
-history.jsonl
-debug/
-session-env
-chrome
-plans/*
-telemetry
-stats-cache.json
-.vscode
-.claude
+# Editor, OS, and runtime artifacts
+.DS_Store
+.vscode/
+__pycache__/
+node_modules/
 
-# Personal settings and Claude Code's local plugin state
-settings.json
-settings.local.json
-/plugins/
-node_modules
-bun.lock
-transcripts
-.opencode
-
-# Personal config (not published as plugins)
-/agents/
-/backups/
-/commands/
-/hooks/
-/package.json
-/scripts/
-/sessions/
-/tasks/
-/teams/
-
-# Publish categorized skills; keep ad hoc top-level local skills private.
+# Publish categorized skills; keep ad hoc top-level local skills private
 /skills/*
-!/skills/dev/
+!/skills/engineering/
 !/skills/media/
 !/skills/setup/
 !/skills/mgmt/
 !/skills/games/
-
-__pycache__/
-.DS_Store

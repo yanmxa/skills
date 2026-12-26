@@ -19,7 +19,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 export PATH="$SCRIPT_DIR:$PATH"
-source "$SCRIPT_DIR/jira-ops.sh"
+source "$SCRIPT_DIR/jira-lib.sh"
 
 if [ $# -lt 2 ]; then
   echo "Usage: update.sh <ISSUE_KEY> <field=value> [field=value ...]" >&2

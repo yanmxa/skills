@@ -1,6 +1,6 @@
 # skills
 
-Reusable [Agent Skills](https://agentskills.io/) for development, media, environment setup, management, and games.
+Reusable [Agent Skills](https://agentskills.io/) for engineering, media, environment setup, management, and games.
 
 ## Install
 
@@ -47,10 +47,10 @@ copilot plugin marketplace add yanmxa/skills
 copilot plugin install skills@yanmxa
 ```
 
-**Gemini CLI** — replace `dev` with the category you want.
+**Gemini CLI** — replace `engineering` with the category you want.
 
 ```bash
-gemini skills install https://github.com/yanmxa/skills.git --path skills/dev
+gemini skills install https://github.com/yanmxa/skills.git --path skills/engineering
 ```
 
 </details>
@@ -59,9 +59,9 @@ gemini skills install https://github.com/yanmxa/skills.git --path skills/dev
 
 | Category | Skills |
 | --- | --- |
-| [Dev](skills/dev/) | `auto-dev`, `auto-research`, `find-skill`, `git`, `review`, `simplify` |
+| [Engineering](skills/engineering/) | [`craft`](skills/engineering/craft/SKILL.md), [`review`](skills/engineering/review/SKILL.md), [`simplify`](skills/engineering/simplify/SKILL.md), [`wiki`](skills/engineering/wiki/SKILL.md) |
 | [Media](skills/media/) | [`animate`](skills/media/animate/SKILL.md), [`post`](skills/media/post/SKILL.md), [`repost`](skills/media/repost/SKILL.md) |
-| [Setup](skills/setup/) | `setup-ghostty`, [`setup-hysteria2`](skills/setup/setup-hysteria2/SKILL.md), `setup-tmux`, `setup-zsh`, [`wiki`](skills/setup/wiki/SKILL.md) |
+| [Setup](skills/setup/) | [`hysteria2`](skills/setup/hysteria2/SKILL.md) |
 | [Management](skills/mgmt/) | [`jira`](skills/mgmt/jira/SKILL.md) |
 | [Games](skills/games/) | [`chess`](skills/games/chess/SKILL.md) |
 

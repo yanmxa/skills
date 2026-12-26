@@ -9,7 +9,7 @@
   "repository": "https://github.com/yanmxa/skills",
   "license": "MIT",
   "skills": [
-    "./skills/dev/",
+    "./skills/engineering/",
     "./skills/media/",
     "./skills/setup/",
     "./skills/mgmt/",

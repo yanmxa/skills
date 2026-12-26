@@ -21,7 +21,7 @@ Use the bundled [command recipes](references/commands.md) from the user’s medi
 - **发布 / 投稿 / 补发**: use the requested final version and any matching validated assets. Run step 5 only for the requested destinations. For an unqualified repost publication, `wechat` defaults to 视频号; `bili` is B站 and `all` means 视频号 + B站. 公众号 requires an explicit request. Use the channel’s portrait layout for 视频号 and `--layout bili` for B站; reuse the translation across renders.
 - **查状态 / 给链接**: read the requested platform’s receipt; verify in the account’s作品列表 if pending or unclear. A status inquiry is read-only.
 
-Use the [command recipes](references/commands.md) for standalone editing. For authorized publishing, use the available browser integration; the [platform reference](references/publishing.md) describes the form workflow. Credit the source channel and use the platform’s 转载 declaration. Once publication is authorized, carry it through without routine prompts. Hand login or verification back to the user when required; confirm one-time edits to an existing public post.
+Use the [command recipes](references/commands.md) for standalone editing. For authorized publishing, use the available browser integration; the [platform reference](references/platform-forms.md) describes the form workflow. Credit the source channel and use the platform’s 转载 declaration. Once publication is authorized, carry it through without routine prompts. Hand login or verification back to the user when required; confirm one-time edits to an existing public post.
 
 ## 0. Resume — check what's already done (always first when given a URL)
 
@@ -136,7 +136,7 @@ Enter this stage on a publication request. Follow [分平台发布记录](refere
 
 - **视频号** (channels.weixin.qq.com): import the existing `publishTopic` export
   from the bundled `scripts/publish_channels_ego.mjs` when using Ego Browser and call `await publishTopic(task, absolutePath)`
-  in the Ego Browser runtime. With another browser integration, follow the [form workflow](references/publishing.md) and write the same per-platform receipt. The module is a JavaScript API, not a publishing CLI.
+  in the Ego Browser runtime. With another browser integration, follow the [form workflow](references/platform-forms.md) and write the same per-platform receipt. The module is a JavaScript API, not a publishing CLI.
   Pass an active Ego Browser TaskSpace (`task`, with page `p1`) and the absolute
   path to the topic directory. The caller owns the TaskSpace lifecycle.
 
