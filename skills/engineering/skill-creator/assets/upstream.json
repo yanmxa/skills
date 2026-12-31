@@ -1,0 +1,124 @@
+{
+  "repo": "https://github.com/anthropics/skills.git",
+  "subdir": "skills/skill-creator",
+  "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "synced_at": "2026-12-31",
+  "files": [
+    {
+      "local": "LICENSE.txt",
+      "upstream": "LICENSE.txt",
+      "mode": "verbatim"
+    },
+    {
+      "local": "SKILL.md",
+      "upstream": "SKILL.md",
+      "mode": "patched",
+      "note": "Adapted paths to repo 5-dir contract, added multi-agent runner (--agent auto|agy|san|codex|claude|copilot|gemini) and upstream sync instructions."
+    },
+    {
+      "local": "assets/eval_review.html",
+      "upstream": "assets/eval_review.html",
+      "mode": "verbatim"
+    },
+    {
+      "local": "assets/viewer.html",
+      "upstream": "eval-viewer/viewer.html",
+      "mode": "verbatim"
+    },
+    {
+      "local": "assets/upstream.json",
+      "upstream": null,
+      "mode": "local"
+    },
+    {
+      "local": "references/analyzer.md",
+      "upstream": "agents/analyzer.md",
+      "mode": "verbatim"
+    },
+    {
+      "local": "references/comparator.md",
+      "upstream": "agents/comparator.md",
+      "mode": "verbatim"
+    },
+    {
+      "local": "references/grader.md",
+      "upstream": "agents/grader.md",
+      "mode": "verbatim"
+    },
+    {
+      "local": "references/schemas.md",
+      "upstream": "references/schemas.md",
+      "mode": "verbatim"
+    },
+    {
+      "local": "scripts/__init__.py",
+      "upstream": "scripts/__init__.py",
+      "mode": "verbatim"
+    },
+    {
+      "local": "scripts/aggregate_benchmark.py",
+      "upstream": "scripts/aggregate_benchmark.py",
+      "mode": "patched",
+      "note": "Support direct grading.json under config dir in addition to run-*/grading.json."
+    },
+    {
+      "local": "scripts/generate_report.py",
+      "upstream": "scripts/generate_report.py",
+      "mode": "verbatim"
+    },
+    {
+      "local": "scripts/generate_review.py",
+      "upstream": "eval-viewer/generate_review.py",
+      "mode": "patched",
+      "note": "Resolve viewer.html from ../assets/viewer.html."
+    },
+    {
+      "local": "scripts/improve_description.py",
+      "upstream": "scripts/improve_description.py",
+      "mode": "patched",
+      "note": "Delegate CLI completion to scripts.runners with --agent and optional --model."
+    },
+    {
+      "local": "scripts/package_skill.py",
+      "upstream": "scripts/package_skill.py",
+      "mode": "verbatim"
+    },
+    {
+      "local": "scripts/quick_validate.py",
+      "upstream": "scripts/quick_validate.py",
+      "mode": "verbatim"
+    },
+    {
+      "local": "scripts/run_eval.py",
+      "upstream": "scripts/run_eval.py",
+      "mode": "patched",
+      "note": "Delegate project root, temp skill registration, and trigger detection to scripts.runners with --agent."
+    },
+    {
+      "local": "scripts/run_loop.py",
+      "upstream": "scripts/run_loop.py",
+      "mode": "patched",
+      "note": "Pass --agent through to run_eval and improve_description; make --model optional."
+    },
+    {
+      "local": "scripts/runners.py",
+      "upstream": null,
+      "mode": "local"
+    },
+    {
+      "local": "scripts/sync_upstream.py",
+      "upstream": null,
+      "mode": "local"
+    },
+    {
+      "local": "scripts/test_skill_creator.py",
+      "upstream": null,
+      "mode": "local"
+    },
+    {
+      "local": "scripts/utils.py",
+      "upstream": "scripts/utils.py",
+      "mode": "verbatim"
+    }
+  ]
+}
