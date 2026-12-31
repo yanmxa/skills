@@ -59,7 +59,7 @@ gemini skills install https://github.com/yanmxa/skills.git --path skills/enginee
 
 | Category | Skills |
 | --- | --- |
-| [Engineering](skills/engineering/) | [`craft`](skills/engineering/craft/SKILL.md), [`review`](skills/engineering/review/SKILL.md), [`simplify`](skills/engineering/simplify/SKILL.md), [`wiki`](skills/engineering/wiki/SKILL.md) |
+| [Engineering](skills/engineering/) | [`craft`](skills/engineering/craft/SKILL.md), [`review`](skills/engineering/review/SKILL.md), [`simplify`](skills/engineering/simplify/SKILL.md), [`skill-creator`](skills/engineering/skill-creator/SKILL.md), [`wiki`](skills/engineering/wiki/SKILL.md) |
 | [Media](skills/media/) | [`animate`](skills/media/animate/SKILL.md), [`post`](skills/media/post/SKILL.md), [`repost`](skills/media/repost/SKILL.md) |
 | [Setup](skills/setup/) | [`hysteria2`](skills/setup/hysteria2/SKILL.md) |
 | [Management](skills/mgmt/) | [`jira`](skills/mgmt/jira/SKILL.md) |
